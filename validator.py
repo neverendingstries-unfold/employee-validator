@@ -2,25 +2,26 @@ import csv
 from pathlib import Path
 import re
 import datetime
+import sys
 
 #BASE_DIR = Path(__file__).resolve().parent
 
-file_path = Path("data") / "abc.csv"
-try:
-    with open(file_path, mode="r", newline="") as f:
-        reader = csv.DictReader(f)
-        print(reader.fieldnames)
-        row_count = 0
+file_path = Path("data") / "employees.csv"
+# try:
+#     with open(file_path, mode="r", newline="") as f:
+#         reader = csv.DictReader(f)
+#         print(reader.fieldnames)
+#         row_count = 0
     
-        for row in reader:
-            print(row) 
-            row_count += 1
+#         for row in reader:
+#             print(row) 
+#             row_count += 1
             
             
-        print(f"Total rows: {row_count}")
+#         print(f"Total rows: {row_count}")
         
-except FileNotFoundError:
-    print(f"File not found: {file_path}")        
+# except FileNotFoundError:
+#     print(f"File not found: {file_path}")        
         
    #when i add new empty row no count increased it has no imapct 
    #when i added a clumn whith no comma it is adding to previus header and no creashing     {'employee_id': 'EMP006', 'email': 'test@company.com15-01-23', 'hire_date': None, 'salary': None, 'role': None, 'experience': None} 
@@ -83,13 +84,82 @@ def validate_row(row:dict, seen_ids:set) ->list[str]:
 
     return errors
 
-fake_row = {
-    "employee_id": "EMP001", 
-    "email": "bad-email", 
-    "hire_date": "15-01-23", 
-    "salary": "75000", 
-    "role": "Engineer", 
-    "experience": "5"
-}
-seen = set()
-print(validate_row(fake_row, seen))
+def process_file(file_path: str):
+
+    seen_ids = set()
+    valid_count = 0
+    rejected_count = 0
+    rejected_rows = []
+
+    try:
+        with open(file_path, mode="r", encoding="utf-8", newline="") as f:
+
+            csv_reader = csv.DictReader(f)
+
+            for row in csv_reader:
+
+                line_number = csv_reader.line_num
+
+                # Skip completely blank rows
+                if not row or all(
+                    value is None or not str(value).strip()
+                    for value in row.values()
+                ):
+                    continue
+
+                errors = validate_row(row, seen_ids)
+
+                if not errors:
+                    valid_count += 1
+
+                else:
+                    rejected_count += 1
+
+                    employee_id = row.get("employee_id") or "<missing>"
+
+                    rejected_rows.append({
+                        "row_number": line_number,
+                        "employee_id": employee_id,
+                        "errors": errors
+                    })
+
+    except FileNotFoundError:
+        print(f"File not found: {file_path}", file=sys.stderr)
+        sys.exit(1)
+
+    except UnicodeDecodeError:
+        print(
+            f"Unable to decode file using UTF-8: {file_path}",
+            file=sys.stderr
+        )
+        sys.exit(1)
+
+    # Print final report
+    total_rows = valid_count + rejected_count
+
+    print("\n========== VALIDATION REPORT ==========")
+    print(f"{'Total rows':<20}: {total_rows}")
+    print(f"{'Valid records':<20}: {valid_count}")
+    print(f"{'Rejected records':<20}: {rejected_count}")
+
+    print("\nRejected Records:")
+
+    for record in rejected_rows:
+
+        print(
+            f"Row {record['row_number']:<5} | "
+            f"{record['employee_id']:<10} | "
+            f"{', '.join(record['errors'])}"
+        )
+
+    if not rejected_rows:
+        print("No rejected records.")
+
+    print("=======================================")
+
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    input_file = sys.argv[1] if len(sys.argv) > 1 else "data/employees.csv"
+    process_file(input_file)

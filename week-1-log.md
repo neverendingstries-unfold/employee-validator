@@ -10,7 +10,11 @@
 - **What confused me or took longer than expected?** (Path function throwed error multiple times and leared how to use path and I saw count came as 1 cz instead of += i kept it as =+)
 - **What is the first 20-minute task for next session?** ("I will follow the day 3 plan and undrstand what need to be done")
 
-## Day 2 (Date: 25-11-2026)
+## Day 3  (Date: 25-11-2026)
 - **What did I ship today?** (create validators and tested validation created)
 - **What confused me or took longer than expected?** (everything is smooth )
 - **What is the first 20-minute task for next session?** ("I will follow the day 4 plan and undrstand what need to be done")
+## Day 4 (Date: 30-11-2026)
+- **What did I ship today?** (create process_file function)
+- **What confused me or took longer than expected?** stdout and stderr and logic to test took help of chatgpt still need to understand it better)
+- **What is the first 20-minute task for next session?** ("I will follow the day 5 plan and undrstand what need to be done")
