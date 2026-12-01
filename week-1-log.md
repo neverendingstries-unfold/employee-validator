@@ -18,3 +18,7 @@
 - **What did I ship today?** (create process_file function)
 - **What confused me or took longer than expected?** stdout and stderr and logic to test took help of chatgpt still need to understand it better)
 - **What is the first 20-minute task for next session?** ("I will follow the day 5 plan and undrstand what need to be done")
+## Day 5 (Date: 01-12-2026)
+- **What did I ship today?** (11 passing tests, parametrize, tmp_path, mocks, debugger drill, 87% coverage)
+- **What confused me or took longer than expected?**(whatever you learned about mocks, capsys, and the debugger)
+- **What is the first 20-minute task for next session?** ("I will review test logic once more and start with day 6")
