@@ -1,0 +1,18 @@
+You can compare two pieces of text either by pasting them directly into this chat or by using a dedicated online diff checker.
+
+1. Compare Right Here
+
+Paste your Original Text and Modified Text in your next message, and I will highlight the exact additions, deletions, and edits for you.
+
+2. Free Online Text Compare Tools
+
+If you prefer a visual side-by-side editor or need to upload files:
+• Diffchecker: A clean, free interface for plain text, code, and files that highlights additions in green and removals in red, with options to merge changes or export as a PDF on Diffchecker.
+• Text Compare!: Allows side-by-side character-level comparison, quick text cleanup (like sorting lines or removing extra whitespace), and supports Word, Excel, and PDF uploads up to 3 MB on Text Compare!.
+• Copyleaks Text Compare: Ideal for comparing documents from cloud drives (Google Drive, OneDrive, Dropbox), URLs, and checking for similarity or paraphrasing on Copyleaks.
+
+3. Built-in Offline Options
+
+• Microsoft Word: Open a document, go to the Review tab, and click Compare > Compare Documents to track revisions between two versions.
+• Notepad++: Install the free Compare plugin via Plugins > Plugins Admin to view two open text or code files side by side.
+Would you like to paste the two texts here for me to compare, or let me know the file format (Word, PDF, code, etc.) so I can recommend the best offline or desktop tool?
