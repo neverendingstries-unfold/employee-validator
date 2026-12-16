@@ -46,7 +46,7 @@ def validate_employee_age(employee_age):
         age = int(employee_age)
 
         if not 18 <= age <= 60:
-            return False, "Age validation failed: allowed range is 18-60"
+            return False, "Employee age must be between 18 and 60"
 
         return True, None
 
