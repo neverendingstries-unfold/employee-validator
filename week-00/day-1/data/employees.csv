@@ -1,0 +1,7 @@
+EmployeeID,Name,Email,Age,Salary
+E001,Ravi,ravi@test.com,26,45000
+E002,Priya,priya@test.com,28,55000
+E003,Arun,invalid-email,25,40000
+E004,Kiran,kiran@test.com,-5,35000
+E005,Ravi,ravi2@test.com,30,60000
+E006,Meena,meena@test.com,27,0
