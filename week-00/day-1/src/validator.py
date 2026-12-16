@@ -7,7 +7,6 @@ file_path = (
     / "data"
     / "employees.csv"
 )
-#testing the merge conflitcs
 
 def validate_employee_id(
     emp_id: str,
@@ -46,7 +45,7 @@ def validate_employee_age(employee_age):
         age = int(employee_age)
 
         if not 18 <= age <= 60:
-            return False, "Age must be between 18 and 60"
+            return False, "Employee age must be between 18 and 60"
 
         return True, None
 
