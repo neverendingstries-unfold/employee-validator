@@ -1,4 +1,4 @@
-EmployeeID,Name,Email,Age,Salary
+employee_id,employee_name,employee_email,employee_age,employee_salary
 E001,Ravi,ravi@test.com,26,45000
 E002,Priya,priya@test.com,28,55000
 E003,Arun,invalid-email,25,40000
