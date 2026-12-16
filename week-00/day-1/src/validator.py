@@ -7,7 +7,6 @@ file_path = (
     / "data"
     / "employees.csv"
 )
-#testing the merge conflitcs
 
 def validate_employee_id(
     emp_id: str,
